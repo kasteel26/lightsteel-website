@@ -78,12 +78,6 @@ a { color: inherit; }
 .nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
 
 .drop { position: relative; }
-.drop > button {
-  background: none; border: 0; padding: 4px 0; cursor: pointer;
-  color: var(--on-dark-soft); font: inherit; font-size: 15px;
-  border-bottom: 2px solid transparent;
-}
-.drop > button:hover { color: #fff; }
 .drop-menu {
   position: absolute; top: calc(100% + 14px); left: -18px;
   background: var(--dark-2); border: 1px solid var(--line-dark);
@@ -96,9 +90,8 @@ a { color: inherit; }
   top: -16px; left: 0; right: 0; height: 16px;
 }
 .drop:hover .drop-menu,
-.drop:focus-within .drop-menu,
-.drop.open .drop-menu { display: flex; }
-.drop.open > button, .drop:hover > button { color: #fff; }
+.drop:focus-within .drop-menu { display: flex; }
+.drop:hover > .drop-top { color: #fff; }
 .drop-menu a {
   padding: 10px 12px; border-radius: 8px; border: 0;
   color: #fff; font-size: 15px;
@@ -266,6 +259,47 @@ p:last-child { margin-bottom: 0; }
 .founder p { font-size: 1.1rem; line-height: 1.8; color: #eaeaea; }
 .founder .sig { color: var(--on-dark-mute); font-size: 14px; font-style: normal; }
 
+/* ---------- programs page (programs.html, filled by programs.js) ---------- */
+
+.pg-hero { padding-bottom: 56px; }
+.pg-pick { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: #fff; font-size: 15px; font-weight: 600; margin-top: 10px; }
+.pg-pick[hidden] { display: none; }
+.pg-pick select { font: inherit; font-weight: 500; color: var(--ink); background: #fff; border: 0; border-radius: 4px; padding: 12px 14px; min-height: 46px; }
+.pg-soon { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.pg-all { margin-bottom: 36px; }
+.pg-card { display: flex; flex-direction: column; }
+.pg-card .pg-when { margin-bottom: 8px; }
+.pg-card h3 { margin-bottom: 6px; }
+.pg-card p { margin-bottom: 10px; }
+.pg-when { color: var(--ink); font-weight: 600; }
+.pg-when span { font-weight: 400; color: var(--ink-soft); }
+.pg-price { color: var(--ink-soft); }
+.pg-price b { color: var(--ink); }
+.pg-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pg-card .pg-foot { margin-top: auto; padding-top: 6px; }
+.pg-tag { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.pg-tag.low { color: #c40000; }
+.pg-group { scroll-margin-top: 90px; margin-top: 48px; }
+.pg-group:first-child { margin-top: 0; }
+.pg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+.pg-head h2 { margin: 0; font-size: 1.45rem; }
+.pg-row { display: flex; justify-content: space-between; gap: 14px 32px; padding: 22px 0; border-bottom: 1px solid var(--line-light); }
+.pg-row h3 { margin-bottom: 4px; }
+.pg-row p { font-size: 15px; line-height: 1.6; margin: 0 0 4px; }
+.pg-act { flex: 0 0 250px; text-align: right; }
+.pg-act .pg-foot { justify-content: flex-end; margin-top: 10px; }
+.pg-dates summary { cursor: pointer; font-size: 15px; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
+.pg-dates ul { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 18px; }
+.pg-dates li { font-size: 15px; }
+.pg-dates li a, .pg-dates li span { display: block; padding: 7px 0; }
+.pg-dates li span { color: var(--ink-mute); }
+.pg-info { flex: 1; min-width: 0; }
+@media (max-width: 700px) {
+  .pg-row { flex-direction: column; }
+  .pg-act { flex: none; text-align: left; }
+  .pg-act .pg-foot { justify-content: flex-start; }
+}
+
 /* ---------- footer ---------- */
 
 .ftr { background: #0d0d0d; color: var(--on-dark-mute); padding: 56px 24px 40px; }
@@ -313,13 +347,13 @@ p:last-child { margin-bottom: 0; }
     padding: 8px 20px 22px;
   }
   .nav.open { display: flex; }
-  .nav > a, .drop > button {
+  .nav > a, .drop > .drop-top {
+    display: block;
     font-size: 17px; padding: 14px 0; width: 100%; text-align: left;
     border-bottom: 1px solid #262626;
   }
   .nav a[aria-current="page"] { border-bottom-color: #262626; }
   .drop { width: 100%; }
-  .drop > button { display: none; }
 
   /* programs listed inline on mobile — no second tap needed */
   .drop-menu {

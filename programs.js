@@ -59,8 +59,8 @@
   fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_from: today, p_to: plus(today, 365) }) })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (all) {
-      // Still to come, with a spot open. Private lessons are never listed here.
-      var list = all.filter(function (s) { return s.kind !== 'private' && new Date(s.starts_at) > new Date() && (s.spots_left > 0 || s.goalie_spots_left > 0); });
+      // Still to come, with a spot open. Private lessons and private groups are never listed here.
+      var list = all.filter(function (s) { return s.kind !== 'private' && !/private/i.test(s.name) && new Date(s.starts_at) > new Date() && (s.spots_left > 0 || s.goalie_spots_left > 0); });
       list.sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at) || a.name.localeCompare(b.name); });
       week(list, today); live(list);
     })

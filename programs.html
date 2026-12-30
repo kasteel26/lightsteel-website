@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programs — Lightsteel Hockey</title>
-<meta name="description" content="Every Lightsteel program running now: on-ice, shooting, gym training and camps in Langley, BC. See dates and prices, and book online.">
+<meta name="description" content="Hockey programs in Langley, BC: shooting and scoring, gym training, power skating, forward and D skills, camps and private lessons. Who each is for and when it runs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,27 +40,83 @@
   <section class="band band-dark hero pg-hero">
     <p class="eyebrow">Programs</p>
     <h1>Find your program.</h1>
-    <p class="lead">Everything open for booking right now, soonest first.</p>
-    <label class="pg-pick" id="pick" hidden>Your player's age
-      <select id="year"><option value="">Any age</option></select>
-    </label>
+    <p class="lead">What we run, who it's for, and when in the year it happens.</p>
   </section>
 
-  <section class="band band-light" aria-live="polite">
-    <h2>Starting soon</h2>
-    <div id="soon"><p>Loading programs…</p></div>
-    <noscript><p><a href="/book">See the schedule and book</a>, or call 604-762-5312.</p></noscript>
+  <section class="band band-light band-tight" id="this-week" hidden>
+    <div class="pg-head"><h2 id="week-title">Running in the next 7 days</h2><a class="arrow-link" href="/book">See the full calendar</a></div>
+    <ul class="pg-week" id="week"></ul>
   </section>
 
-  <section class="band band-white" id="all">
-    <h2 class="pg-all">All programs</h2>
-    <div id="programs"></div>
+  <section class="band band-white">
+    <h2>During the season</h2>
+    <p>Weekly programs. Join for the full program, or drop in for a session.</p>
+    <div class="grid pg-grid">
+      <article class="card pg-card" id="shooting-and-scoring">
+        <h3>Shooting &amp; Scoring</h3>
+        <p class="pg-facts">U9 to U18 · Weekly · Synthetic ice</p>
+        <p>Mechanics first, then beating the goalie. Players work in small groups in the shooting lab, where the coach sees the hands, the weight transfer and the release on every rep. Level 1 and Level 2 groups keep each player with others at their stage.</p>
+        <a class="arrow-link" href="/shooting-and-skills">More about the shooting lab</a>
+        <div class="pg-foot" data-live="shooting-and-scoring"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+      <article class="card pg-card" id="lightspeed-gym">
+        <h3>Lightspeed Gym Training</h3>
+        <p class="pg-facts">U9 to U18 · Weekly · Lightsteel Gym</p>
+        <p>The speed and strength behind every stride and shot. Training is matched to the age group, and it builds the hips, groins, back and shoulders that a hockey season wears down.</p>
+        <a class="arrow-link" href="/speed-and-strength">More about speed and strength</a>
+        <div class="pg-foot" data-live="lightspeed-gym"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+      <article class="card pg-card" id="power-skating">
+        <h3>Lightspeed Power Skating</h3>
+        <p class="pg-facts">U9 to U13 · Weekly, before school · Ice</p>
+        <p>Edges, stride and footwork, worked on until they are automatic. When a player no longer has to think about their feet, everything else in their game gets faster.</p>
+        <div class="pg-foot" data-live="power-skating"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+      <article class="card pg-card" id="forward-skills">
+        <h3>Elite Forward Skills</h3>
+        <p class="pg-facts">U11 and U13 · Weekly, before school · Ice</p>
+        <p>For forwards. Creating chances and finishing them, with moves that hold up against a real defender at game speed. Run by Coach Luke, our founder.</p>
+        <div class="pg-foot" data-live="forward-skills"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+      <article class="card pg-card" id="d-skills">
+        <h3>Elite D Skills</h3>
+        <p class="pg-facts">U11 and U13 · Weekly, before school · Ice</p>
+        <p>For defencemen. The skating, puck and decision-making skills the position asks for, taught as their own program, not as an add-on to forward drills. Run by Coach James.</p>
+        <div class="pg-foot" data-live="d-skills"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+    </div>
   </section>
 
-  <section class="band band-dark" style="text-align:center">
-    <h2>Looking for a private lesson, or not sure what fits?</h2>
-    <p style="margin-left:auto;margin-right:auto">Call us and we'll point you to the right program.</p>
-    <div class="cta-row"><a class="btn" href="tel:+16047625312">Call 604-762-5312</a><a class="btn btn-ghost" href="/book">See the full calendar</a></div>
+  <section class="band band-light">
+    <h2>School breaks and summer</h2>
+    <p>Camps, when a player has the days to make a bigger jump.</p>
+    <div class="grid pg-grid">
+      <article class="card pg-card" id="camps">
+        <h3>Winter and spring break camps</h3>
+        <p class="pg-facts">U9 to U18 · School breaks · On and off the ice</p>
+        <p>Short and focused: one or two fixes, worked on over consecutive days while they are still fresh. Sixteen players, two to three coaches.</p>
+        <a class="arrow-link" href="/camps">More about our camps</a>
+        <div class="pg-foot" data-live="camps"><a class="btn btn-sm" href="/book">See dates and book</a></div>
+      </article>
+      <article class="card pg-card" id="summer">
+        <h3>5 Week Elite</h3>
+        <p class="pg-facts">U9 to U18 · Summer · On and off the ice</p>
+        <p>The real rebuild. Five weeks is long enough to take a skill apart and put it back together, and for the gym work to change what a player's body can do.</p>
+        <a class="arrow-link" href="/camps">More about our camps</a>
+      </article>
+      <article class="card pg-card" id="august">
+        <h3>August prep camps</h3>
+        <p class="pg-facts">U9 to U18 · Before the season · On and off the ice</p>
+        <p>Two to three weeks before the season starts. Sharpening, not rebuilding, so a player walks into tryouts at game speed.</p>
+        <a class="arrow-link" href="/camps">More about our camps</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band-dark" style="text-align:center" id="private-lessons">
+    <h2>Private lessons, all year</h2>
+    <p style="margin-left:auto;margin-right:auto">One player or a small group, with a coach's full attention on what that player needs. Call us to set one up, or if you're not sure which program fits.</p>
+    <div class="cta-row"><a class="btn" href="tel:+16047625312">Call 604-762-5312</a></div>
   </section>
 
 </main>

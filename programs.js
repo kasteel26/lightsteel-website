@@ -87,7 +87,14 @@
     line.hidden = false;
   }).catch(function () { /* the buttons are enough */ });
 
-  var moved = false;
+  // A link such as /programs#gym lands before the 7-day list and the fonts change the page's height:
+  // for the first few seconds, go there again each time, until the person moves around the page.
+  var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), moved = !target;
+  var again = function () { if (!moved) target.scrollIntoView({ behavior: 'instant' }); };
+  if (target && window.ResizeObserver) {
+    var watch = new ResizeObserver(again); watch.observe(document.body);
+    setTimeout(function () { again(); moved = true; watch.disconnect(); }, 3000);
+  }
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
   ask('public_schedule', 365)
     .then(function (all) {
@@ -95,10 +102,6 @@
       var list = all.filter(function (s) { return s.kind !== 'private' && !/private/i.test(s.name) && new Date(s.starts_at) > new Date() && (s.spots_left > 0 || s.goalie_spots_left > 0); });
       list.sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at) || a.name.localeCompare(b.name); });
       week(list, today); live(list);
-      // A link such as /programs#gym lands before the 7-day list pushes the page down: go there again,
-      // unless the person has already started moving around the page.
-      var again = function () { var to = !moved && location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView({ behavior: 'instant' }); };
-      again(); if (document.fonts) { document.fonts.ready.then(again); document.fonts.addEventListener('loadingdone', again); }
     })
     .catch(function () { /* the page stands on its own */ });
 })();

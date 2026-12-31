@@ -1,10 +1,10 @@
-// The live parts of the Programs page: "Running in the next 7 days", and the "Booking now" line
-// under each program. The descriptions are plain text in programs.html: edit them there.
+// The live parts of the Programs page: "Running in the next 7 days", the season's name, the dates
+// under each program, and each coach's next open private lesson. The descriptions are plain text in programs.html: edit them there.
 // This reads the same public schedule as the booking page (my.lightsteelhockey.com/book.html),
 // so the two always match. The key below is the public one the booking page uses.
 // If it can't be read, the page still works: the descriptions and links to /book stay.
 (function () {
-  var API = 'https://kibcclhskyaodwcjzojc.supabase.co/rest/v1/rpc/public_schedule';
+  var API = 'https://kibcclhskyaodwcjzojc.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_z0CO60nSl8iZ0Eu7T4XvCQ_BQQdinCl';
   var BOOK = 'https://my.lightsteelhockey.com/book.html';
   // B.C. stays on UTC-7 all year (since March 2026). A device too old to know that would show
@@ -17,11 +17,10 @@
   // Which Forge programs belong to which description, by name. A new name needs a line here.
   var MATCH = {
     'shooting-and-scoring': /shooting & scoring/i,
-    'lightspeed-gym': /gym training/i,
+    'gym': /gym training/i,
     'power-skating': /power skating/i,
     'forward-skills': /forward/i,
-    'd-skills': /\bD[ -]skills/i,
-    'camps': /camp\b/i
+    'd-skills': /\bD[ -]skills/i
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -31,38 +30,75 @@
   function plus(k, n) { return new Date(new Date(k + 'T12:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10); }
   function and(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
+  function link(s) { return BOOK + '?s=' + s.session_id + '&amp;p=' + s.program_id; }
+
   function week(list, today) {
     var seen = {}, last = plus(today, 6);   // today and the next six days, like "This week" on the booking page
     var now = list.filter(function (s) { return key(s.starts_at) <= last && !seen[s.program_id] && (seen[s.program_id] = 1); }).slice(0, MOST);
     if (!now.length) return;
     document.getElementById('week').innerHTML = now.map(function (s) {
       return '<li><div><b>' + esc(s.name) + '</b><span>' + dateOf(s.starts_at) + ', ' + timeOf(s.starts_at) + '</span></div>'
-        + '<a class="btn btn-sm" href="' + BOOK + '?s=' + s.session_id + '&amp;p=' + s.program_id + '" aria-label="Book ' + esc(s.name) + '">Book</a></li>';
+        + '<a class="btn btn-sm" href="' + link(s) + '" aria-label="Book ' + esc(s.name) + '">Book</a></li>';
     }).join('');
     document.getElementById('this-week').hidden = false;
   }
 
   function live(list) {
     document.querySelectorAll('[data-live]').forEach(function (box) {
-      var mine = list.filter(function (s) { return (box.dataset.live === 'camps' && s.kind === 'camp') || MATCH[box.dataset.live].test(s.name); });
+      var mine = list.filter(function (s) { return MATCH[box.dataset.live].test(s.name); });
       var p = document.createElement('p');
       if (!mine.length) { p.textContent = 'No dates open right now.'; box.replaceChildren(p); return; }
-      var ages = [];
-      mine.forEach(function (s) { (s.name.match(/U\d+/g) || []).forEach(function (a) { if (ages.indexOf(a) < 0) ages.push(a); }); });
-      ages.sort(function (a, b) { return a.slice(1) - b.slice(1); });
-      p.textContent = 'Booking now' + (ages.length ? ' for ' + and(ages) : '') + '. Next: ' + dateOf(mine[0].starts_at) + '.';
+      // One link per age group, to its next session. Closing that session on the booking page shows the whole schedule.
+      var next = {};
+      mine.forEach(function (s) { (s.name.match(/U\d+/g) || []).forEach(function (a) { next[a] = next[a] || s; }); });
+      var ages = Object.keys(next).sort(function (a, b) { return a.slice(1) - b.slice(1); });
+      p.className = 'pg-ages';
+      p.innerHTML = 'Next: ' + dateOf(mine[0].starts_at) + '.' + (ages.length ? ' Book: ' + ages.map(function (a) {
+        return '<a href="' + link(next[a]) + '" aria-label="Book ' + esc(next[a].name) + '">' + a + '</a>'; }).join(' ') : '');
       box.prepend(p);
     });
   }
 
+  // The heading over the weekly programs, by B.C. date (month-day it starts). The page itself says winter.
+  function season(md) {
+    var s = [['12-19', 'Winter season', 'January to mid-March'], ['09-01', 'Fall season', 'September to December'], ['07-01', 'Summer', 'July and August'],
+      ['03-15', 'Spring season', 'April to June'], ['01-01', 'Winter season', 'January to mid-March']].find(function (x) { return md >= x[0]; });
+    document.getElementById('season').innerHTML = s[1] + ' <span class="pg-when">(' + s[2] + ')</span>';
+  }
+
   var today = key(Date.now());
-  fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_from: today, p_to: plus(today, 365) }) })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  season(today.slice(5));
+  function ask(what, days) {
+    return fetch(API + what, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_from: today, p_to: plus(today, days) }) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  // Private lessons: one link per coach, to that coach's next open time. The slot number is made
+  // the same way as in Forge's book.js. With no times open, the way in is a text or a call.
+  ask('public_slots', 60).then(function (slots) {
+    var next = {};
+    slots.filter(function (x) { return new Date(x.starts_at) > new Date(); })
+      .sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at); })
+      .forEach(function (x) { next[x.coach_id] = next[x.coach_id] || x; });
+    var ids = Object.keys(next), line = document.getElementById('private-times');
+    if (!ids.length) { document.getElementById('private-book').hidden = true; line.textContent = 'No private times are open online right now. Text or call Susie to set one up.'; }
+    else line.innerHTML = 'Next open times: ' + ids.map(function (id) { var x = next[id];
+      return '<a href="' + BOOK + '?slot=' + encodeURIComponent(x.program_id + '.' + x.coach_id + '.' + new Date(x.starts_at).getTime()) + '">' + esc(x.coach || 'Coach') + ', ' + dateOf(x.starts_at) + ', ' + timeOf(x.starts_at) + '</a>'; }).join(' ');
+    line.hidden = false;
+  }).catch(function () { /* the buttons are enough */ });
+
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+  ask('public_schedule', 365)
     .then(function (all) {
       // Still to come, with a spot open. Private lessons and private groups are never listed here.
       var list = all.filter(function (s) { return s.kind !== 'private' && !/private/i.test(s.name) && new Date(s.starts_at) > new Date() && (s.spots_left > 0 || s.goalie_spots_left > 0); });
       list.sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at) || a.name.localeCompare(b.name); });
       week(list, today); live(list);
+      // A link such as /programs#gym lands before the 7-day list pushes the page down: go there again,
+      // unless the person has already started moving around the page.
+      var again = function () { var to = !moved && location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView({ behavior: 'instant' }); };
+      again(); if (document.fonts) { document.fonts.ready.then(again); document.fonts.addEventListener('loadingdone', again); }
     })
     .catch(function () { /* the page stands on its own */ });
 })();

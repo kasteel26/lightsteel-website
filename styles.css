@@ -78,12 +78,6 @@ a { color: inherit; }
 .nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
 
 .drop { position: relative; }
-.drop > button {
-  background: none; border: 0; padding: 4px 0; cursor: pointer;
-  color: var(--on-dark-soft); font: inherit; font-size: 15px;
-  border-bottom: 2px solid transparent;
-}
-.drop > button:hover { color: #fff; }
 .drop-menu {
   position: absolute; top: calc(100% + 14px); left: -18px;
   background: var(--dark-2); border: 1px solid var(--line-dark);
@@ -96,9 +90,8 @@ a { color: inherit; }
   top: -16px; left: 0; right: 0; height: 16px;
 }
 .drop:hover .drop-menu,
-.drop:focus-within .drop-menu,
-.drop.open .drop-menu { display: flex; }
-.drop.open > button, .drop:hover > button { color: #fff; }
+.drop:focus-within .drop-menu { display: flex; }
+.drop:hover > .drop-top { color: #fff; }
 .drop-menu a {
   padding: 10px 12px; border-radius: 8px; border: 0;
   color: #fff; font-size: 15px;
@@ -151,6 +144,7 @@ p:last-child { margin-bottom: 0; }
   letter-spacing: .14em; text-transform: uppercase;
   margin: 0 0 16px;
 }
+.band > .eyebrow { margin-left: auto; margin-right: auto; }
 .band-dark .eyebrow { color: var(--red-accent); }
 
 .pull {
@@ -266,6 +260,30 @@ p:last-child { margin-bottom: 0; }
 .founder p { font-size: 1.1rem; line-height: 1.8; color: #eaeaea; }
 .founder .sig { color: var(--on-dark-mute); font-size: 14px; font-style: normal; }
 
+/* ---------- programs page (programs.html; programs.js adds the live parts) ---------- */
+
+.pg-hero { padding-bottom: 60px; }
+.pg-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.pg-card { display: flex; flex-direction: column; align-items: flex-start; scroll-margin-top: 90px; }
+.pg-card h3 { margin-bottom: 4px; }
+.pg-card p { margin-bottom: 12px; }
+.pg-card .pg-facts { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.pg-card .arrow-link { font-size: 15px; margin: 0 0 14px; }
+.pg-card .pg-hook { font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.pg-card > span.arrow-link { margin: auto 0 0; }
+.pg-foot { margin-top: auto; padding-top: 6px; }
+.pg-foot p { font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; }
+.pg-when { font-size: .6em; font-weight: 500; opacity: .75; white-space: nowrap; }
+.btn[hidden] { display: none; }
+.pg-ages a { display: inline-block; padding: 9px 11px; margin: 4px 2px 0 0; border: 1px solid currentColor; border-radius: 6px; line-height: 1.2; font-weight: 600; }
+.pg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; }
+.pg-head h2 { margin: 0; font-size: 1.45rem; }
+.pg-week { list-style: none; margin-top: 14px; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 40px; }
+.pg-week li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line-light); font-size: 15px; line-height: 1.45; }
+.pg-week b { display: block; font-weight: 600; }
+.pg-week span { color: var(--ink-soft); }
+.pg-week .btn { flex: none; }
+
 /* ---------- footer ---------- */
 
 .ftr { background: #0d0d0d; color: var(--on-dark-mute); padding: 56px 24px 40px; }
@@ -313,13 +331,13 @@ p:last-child { margin-bottom: 0; }
     padding: 8px 20px 22px;
   }
   .nav.open { display: flex; }
-  .nav > a, .drop > button {
+  .nav > a, .drop > .drop-top {
+    display: block;
     font-size: 17px; padding: 14px 0; width: 100%; text-align: left;
     border-bottom: 1px solid #262626;
   }
   .nav a[aria-current="page"] { border-bottom-color: #262626; }
   .drop { width: 100%; }
-  .drop > button { display: none; }
 
   /* programs listed inline on mobile — no second tap needed */
   .drop-menu {

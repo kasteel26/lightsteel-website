@@ -20,7 +20,7 @@
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sitenav"><span></span><span></span><span></span></button>
       <nav class="nav" id="sitenav" aria-label="Main">
       <div class="drop">
-        <button type="button" aria-haspopup="true" style="color:#fff;border-bottom-color:var(--red)">Programs</button>
+        <a class="drop-top" href="/programs" style="color:#fff;border-bottom-color:var(--red)">Programs</a>
         <div class="drop-menu">
           <a href="/shooting-and-skills">Shooting &amp; Skills<span>The synthetic ice lab</span></a>
           <a href="/speed-and-strength">Speed &amp; Strength<span>The physical engine</span></a>
@@ -103,6 +103,15 @@
     <p>Players who come out of a camp and keep training hold the gain. Players who don't, don't. We'd rather say that up front than pretend a week is enough.</p>
   </section>
 
+  <section class="band band-light">
+    <h2>Camps through the year</h2>
+    <div class="grid g3">
+      <a class="card card-link" href="/programs#spring-break"><h3>Spring break camps</h3><p>March 15 to 28 · Coming soon</p></a>
+      <a class="card card-link" href="/programs#summer-programs"><h3>Summer</h3><p>5 Week Elite and August prep camps</p></a>
+    </div>
+    <p style="margin-top:22px"><a class="arrow-link" href="/programs">See all programs</a></p>
+  </section>
+
   <section class="band band-dark hero">
     <h2>They come home with something they didn't have on Monday.</h2>
     <p class="lead">Not tired. Better. A move that works against a real defender, a shot that goes where they aimed it, and the experience of what it feels like to actually improve at something — which is the thing that makes a player want to keep going.</p>
@@ -116,6 +125,7 @@
   <div class="ftr-in">
     <div>
       <h4>Programs</h4>
+      <a href="/programs">All programs</a>
       <a href="/shooting-and-skills">Shooting &amp; Skills</a>
       <a href="/speed-and-strength">Speed &amp; Strength</a>
       <a href="/camps">Camps</a>
@@ -152,23 +162,9 @@
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  document.querySelectorAll('.drop').forEach(function (d) {
-    var b = d.querySelector('button');
-    b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = d.classList.toggle('open');
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-
   function closeAll() {
     nav.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
-    document.querySelectorAll('.drop.open').forEach(function (d) {
-      d.classList.remove('open');
-      d.querySelector('button').setAttribute('aria-expanded', 'false');
-    });
   }
   document.addEventListener('click', closeAll);
   nav.addEventListener('click', function (e) { e.stopPropagation(); });

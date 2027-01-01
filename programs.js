@@ -59,11 +59,27 @@
     });
   }
 
-  // The heading over the weekly programs, by B.C. date (month-day it starts). The page itself says winter.
+  // The seasons, by B.C. date: the current one comes first on the page and in
+  // the buttons at the top, then the next ones in order. programs.html is written in winter order.
+  // The weekly program cards sit under the current season, or under fall while it is summer.
   function season(md) {
-    var s = [['12-19', 'Winter season', 'January to mid-March'], ['09-01', 'Fall season', 'September to December'], ['07-01', 'Summer', 'July and August'],
-      ['03-15', 'Spring season', 'April to June'], ['01-01', 'Winter season', 'January to mid-March']].find(function (x) { return md >= x[0]; });
-    document.getElementById('season').innerHTML = s[1] + ' <span class="pg-when">(' + s[2] + ')</span>';
+    var ALL = [['Winter', 'Winter season', 'January to mid-March', 'winter-programs'], ['Spring', 'Spring season', 'April to June', 'spring-break'],
+      ['Summer', 'Summer', 'July and August', 'summer-programs'], ['Fall', 'Fall season', 'September to December', 'fall-programs']];
+    var now = md >= '12-19' || md < '03-15' ? 0 : md < '07-01' ? 1 : md < '09-01' ? 2 : 3, cards = now === 2 ? 3 : now;
+    var order = [], buttons = '', $ = function (id) { return document.getElementById(id); };
+    ALL.forEach(function (x) { $(x[3]).hidden = true; });
+    ALL.slice(now).concat(ALL.slice(0, now)).forEach(function (x) {
+      var has = x === ALL[cards];
+      if (has) { $('season').innerHTML = x[1] + ' <span class="pg-when">(' + x[2] + ')</span>'; order.push('weekly'); }
+      // Spring break camps are their own section, after the spring cards, and go once spring break is over.
+      if (!has || (x[0] === 'Spring' && md <= '03-28')) order.push(x[3]);
+      buttons += '<a class="btn btn-ghost" href="#' + (has ? 'weekly' : x[3]) + '">' + x[0] + '</a>';
+    });
+    $('seasons').innerHTML = buttons;
+    order.forEach(function (id, i) {
+      var el = $(id); el.hidden = false; el.classList.toggle('band-white', i % 2 === 0); el.classList.toggle('band-light', i % 2 === 1);
+      $('private-lessons').before(el);
+    });
   }
 
   var today = key(Date.now());

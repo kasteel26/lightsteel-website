@@ -76,6 +76,7 @@ a { color: inherit; }
 }
 .nav a:hover { color: #fff; }
 .nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+.nav > .btn { padding: 10px 18px; color: #fff; border-bottom: 0; }
 
 .drop { position: relative; }
 .drop-menu {
@@ -263,6 +264,11 @@ p:last-child { margin-bottom: 0; }
 /* ---------- programs page (programs.html; programs.js adds the live parts) ---------- */
 
 .pg-hero { padding-bottom: 60px; }
+/* Land with the heading clear of the fixed header. */
+#weekly, #spring-break, #summer-programs, #fall-programs, #winter-programs { scroll-margin-top: 42px; }
+main [tabindex="-1"]:focus { outline: none; }
+.pg-jump .btn { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+.pg-jump .btn:hover { background: #fff; border-color: #fff; color: var(--dark); }
 .pg-jump { gap: 10px; }
 .pg-jump .btn { padding-left: 20px; padding-right: 20px; }
 @media (max-width: 480px) { .pg-jump { gap: 7px; } .pg-jump .btn { padding-left: 11px; padding-right: 11px; } }

@@ -103,6 +103,30 @@
     line.hidden = false;
   }).catch(function () { /* the buttons are enough */ });
 
+  // The season buttons, and the program links under fall and winter, glide to their spot: a slow start, a soft
+  // landing, and longer for a longer way. It is done here because a browser with "reduce motion" on skips
+  // the one in styles.css. Any scroll, touch or key press takes over at once.
+  document.getElementById('main').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'), el = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));   // first, so Back returns to where they were
+    var from = scrollY, gap = parseFloat(getComputedStyle(el).scrollMarginTop) || 0, start = null, stop = false;
+    var end = function () { return Math.min(el.getBoundingClientRect().top + scrollY - gap, document.documentElement.scrollHeight - innerHeight); };
+    var ms = Math.min(1400, 650 + Math.abs(end() - from) * 0.14);
+    var off = function () { stop = true; }, STOPS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    STOPS.forEach(function (n) { addEventListener(n, off, { passive: true }); });
+    requestAnimationFrame(function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / ms), k = t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      if (!stop) scrollTo({ top: from + (end() - from) * k, behavior: 'instant' });
+      if (t < 1 && !stop) return requestAnimationFrame(step);
+      STOPS.forEach(function (n) { removeEventListener(n, off); });
+      if (stop) return;
+      el.tabIndex = -1; el.focus({ preventScroll: true });   // the keyboard carries on from here
+    });
+  });
+
   // A link such as /programs#gym lands before the 7-day list and the fonts change the page's height:
   // for the first few seconds, go there again each time, until the person moves around the page.
   var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), moved = !target;
